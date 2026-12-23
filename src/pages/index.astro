@@ -1,0 +1,1168 @@
+---
+const facts = [
+  { label: 'Studying', value: 'Computer Science', detail: 'University of Denver' },
+  { label: 'Building', value: 'NeuroQuest Labs', detail: 'Founder & CEO' },
+  { label: 'Ambassador', value: 'Devin AI', detail: 'Cognition' },
+  { label: 'Based in', value: 'Denver, CO', detail: 'Go Pioneers!' },
+];
+
+const projects = [
+  {
+    number: '01',
+    title: 'SAGE',
+    description: 'The Stratus Agentic Generation Engine powering NeuroQuest Labs products with autonomous agents, persistent memory, and safety rails.',
+    tag: 'Agentic AI',
+    href: 'https://www.neuroquestlabs.ai/sage',
+    link: 'Explore SAGE',
+    icon: 'terminal',
+  },
+  {
+    number: '02',
+    title: 'Lattice',
+    description: 'A persistent memory engine for AI agents with source-validated extraction, a typed memory graph, and multi-signal retrieval.',
+    tag: 'Memory',
+    href: 'https://www.neuroquestlabs.ai/research/lattice-memory-architecture/',
+    link: 'Read the research',
+    icon: 'memory',
+  },
+  {
+    number: '03',
+    title: 'Alto',
+    description: 'An AI photo restoration and enhancement tool for upscaling, denoising, colorizing, and repairing images with Director routing.',
+    tag: 'Computer vision',
+    href: 'https://alto.neuroquestlabs.ai',
+    link: 'Visit Alto',
+    icon: 'image',
+  },
+  {
+    number: '04',
+    title: 'SAGE Computer Use',
+    description: 'A portable computer-use layer that browses, runs shell commands, controls a desktop, and verifies its work using local inference.',
+    tag: 'Agents',
+    href: 'https://www.neuroquestlabs.ai/research',
+    link: 'Read more',
+    icon: 'code',
+  },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will Killebrew — Pixel-powered builder</title>
+    <meta name="description" content="Will Killebrew is a software developer, entrepreneur, and computer science student building thoughtful AI tools with a little extra pixel magic." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #fff7e6;
+        --white: #fffdf7;
+        --ink: #191919;
+        --orange: #ff7000;
+        --yellow: #ffd800;
+        --red: #e10500;
+        --mint: #b8f2e6;
+        --lavender: #d8c7ff;
+        --muted: #5f5a50;
+        --pixel: 'Silkscreen', monospace;
+        --sans: 'DM Sans', sans-serif;
+        --shadow: 6px 6px 0 var(--ink);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background-color: var(--paper);
+        background-image: linear-gradient(rgba(25, 25, 25, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(25, 25, 25, 0.045) 1px, transparent 1px);
+        background-size: 24px 24px;
+        font-family: var(--sans);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: '';
+        position: fixed;
+        z-index: -1;
+        width: 12px;
+        height: 12px;
+        background: var(--orange);
+        box-shadow: 18px 0 0 var(--yellow), 36px 0 0 var(--orange), 0 18px 0 var(--yellow), 18px 18px 0 var(--orange), 36px 18px 0 var(--yellow);
+        opacity: 0.35;
+      }
+
+      body::before {
+        top: 18%;
+        left: 3%;
+      }
+
+      body::after {
+        right: 4%;
+        bottom: 16%;
+        transform: rotate(90deg);
+      }
+
+      ::selection {
+        color: var(--ink);
+        background: var(--yellow);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 4px solid var(--red);
+        outline-offset: 4px;
+      }
+
+      .pixel-font {
+        font-family: var(--pixel);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 0.85rem clamp(1rem, 4vw, 3.5rem);
+        background: rgba(255, 247, 230, 0.94);
+        border-bottom: 4px solid var(--ink);
+        backdrop-filter: blur(10px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        background: var(--orange);
+        border: 3px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .brand-mark svg {
+        width: 27px;
+        height: 27px;
+      }
+
+      .brand-text {
+        font-size: 0.85rem;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-dot {
+        color: var(--orange);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        margin-inline: auto;
+      }
+
+      .nav a {
+        padding: 0.45rem 0.65rem;
+        border: 2px solid transparent;
+        font-family: var(--pixel);
+        font-size: 0.62rem;
+        text-transform: uppercase;
+      }
+
+      .nav a:hover {
+        background: var(--yellow);
+        border-color: var(--ink);
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-shrink: 0;
+        padding: 0.6rem 0.8rem;
+        background: var(--ink);
+        color: var(--paper);
+        border: 3px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--orange);
+        font-size: 0.62rem;
+        text-transform: uppercase;
+      }
+
+      .header-cta:hover {
+        color: var(--yellow);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+        gap: clamp(2rem, 6vw, 6rem);
+        align-items: center;
+        min-height: calc(100vh - 78px);
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 6vw, 6rem);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 1.5rem;
+        padding: 0.55rem 0.75rem;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        transform: rotate(-2deg);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin-bottom: 1.5rem;
+        font-family: var(--pixel);
+        font-size: clamp(2.1rem, 5.4vw, 5.2rem);
+        line-height: 1.08;
+        letter-spacing: -0.065em;
+      }
+
+      .highlight {
+        color: var(--orange);
+        text-shadow: 4px 4px 0 var(--yellow);
+      }
+
+      .hero-description {
+        max-width: 590px;
+        margin-bottom: 2rem;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.5vw, 1.15rem);
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        padding: 0.9rem 1.1rem;
+        border: 3px solid var(--ink);
+        box-shadow: 5px 5px 0 var(--ink);
+        font-family: var(--pixel);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        transition: transform 120ms ease, box-shadow 120ms ease;
+      }
+
+      .button:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .button-primary {
+        background: var(--orange);
+      }
+
+      .button-secondary {
+        background: var(--yellow);
+      }
+
+      .hero-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 2.25rem;
+        color: var(--muted);
+        font-size: 0.58rem;
+        text-transform: uppercase;
+      }
+
+      .status-dot {
+        width: 10px;
+        height: 10px;
+        background: var(--orange);
+        border: 2px solid var(--ink);
+        animation: pulse 1.8s steps(2, end) infinite;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        padding: 1rem;
+      }
+
+      .art-frame {
+        position: relative;
+        display: grid;
+        width: min(100%, 430px);
+        aspect-ratio: 1;
+        place-items: center;
+        overflow: hidden;
+        background-color: var(--yellow);
+        background-image: linear-gradient(rgba(25, 25, 25, 0.12) 2px, transparent 2px), linear-gradient(90deg, rgba(25, 25, 25, 0.12) 2px, transparent 2px);
+        background-size: 28px 28px;
+        border: 4px solid var(--ink);
+        box-shadow: 10px 10px 0 var(--ink);
+        transform: rotate(2deg);
+      }
+
+      .art-frame::before,
+      .art-frame::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: var(--orange);
+        border: 3px solid var(--ink);
+      }
+
+      .art-frame::before {
+        top: 1.25rem;
+        right: 1.25rem;
+      }
+
+      .art-frame::after {
+        bottom: 1.25rem;
+        left: 1.25rem;
+        background: var(--mint);
+      }
+
+      .speech {
+        position: absolute;
+        top: 1.25rem;
+        left: 1.25rem;
+        z-index: 2;
+        max-width: 150px;
+        padding: 0.7rem;
+        background: var(--white);
+        border: 3px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        font-size: 0.62rem;
+        line-height: 1.5;
+        transform: rotate(-5deg);
+      }
+
+      .pixel-bot {
+        width: 78%;
+        height: auto;
+        image-rendering: pixelated;
+        animation: float 3s steps(2, end) infinite;
+      }
+
+      .pixel-bot.boop {
+        animation: boop 350ms steps(2, end);
+      }
+
+      .art-label {
+        position: absolute;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        padding: 0.35rem 0.45rem;
+        background: var(--ink);
+        color: var(--yellow);
+        font-size: 0.55rem;
+      }
+
+      .boop-button {
+        position: relative;
+        z-index: 3;
+        margin-top: -0.5rem;
+        padding: 0.8rem 1rem;
+        background: var(--orange);
+        color: var(--ink);
+        border: 3px solid var(--ink);
+        box-shadow: 5px 5px 0 var(--ink);
+        cursor: pointer;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+      }
+
+      .boop-button:hover {
+        background: var(--yellow);
+      }
+
+      .boop-button:active {
+        transform: translate(3px, 3px);
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .boop-count {
+        display: inline-grid;
+        min-width: 1.8rem;
+        min-height: 1.8rem;
+        margin-left: 0.4rem;
+        place-items: center;
+        background: var(--paper);
+        border: 2px solid var(--ink);
+      }
+
+      .sticker {
+        position: absolute;
+        right: -0.5rem;
+        bottom: 4.5rem;
+        z-index: 4;
+        padding: 0.65rem;
+        background: var(--mint);
+        border: 3px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        font-size: 0.55rem;
+        line-height: 1.5;
+        text-align: center;
+        transform: rotate(8deg);
+      }
+
+      .section {
+        padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 6vw, 6rem);
+        border-top: 4px solid var(--ink);
+      }
+
+      .section-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .section-kicker {
+        margin-bottom: 0.75rem;
+        color: var(--orange);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        max-width: 800px;
+        margin-bottom: 0;
+        font-family: var(--pixel);
+        font-size: clamp(1.55rem, 3.5vw, 3rem);
+        line-height: 1.15;
+        letter-spacing: -0.05em;
+      }
+
+      .section-doodle {
+        flex-shrink: 0;
+        color: var(--orange);
+        font-family: var(--pixel);
+        font-size: 2.5rem;
+        line-height: 1;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 1.5rem;
+      }
+
+      .about-card,
+      .fact {
+        border: 3px solid var(--ink);
+        box-shadow: var(--shadow);
+      }
+
+      .about-card {
+        padding: clamp(1.25rem, 3vw, 2.25rem);
+        background: var(--mint);
+      }
+
+      .about-card p {
+        margin-bottom: 1.25rem;
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+      }
+
+      .about-card p:last-child {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .fact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .fact {
+        display: flex;
+        min-height: 155px;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1rem;
+        background: var(--yellow);
+      }
+
+      .fact:nth-child(2),
+      .fact:nth-child(3) {
+        background: var(--lavender);
+      }
+
+      .fact:nth-child(4) {
+        background: var(--orange);
+      }
+
+      .fact-label {
+        font-size: 0.55rem;
+        text-transform: uppercase;
+      }
+
+      .fact strong {
+        display: block;
+        margin-top: 1.5rem;
+        font-size: 1rem;
+        line-height: 1.35;
+      }
+
+      .fact small {
+        display: block;
+        margin-top: 0.35rem;
+        color: var(--muted);
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        position: relative;
+        display: flex;
+        min-height: 310px;
+        flex-direction: column;
+        padding: clamp(1.25rem, 3vw, 2rem);
+        background: var(--white);
+        border: 3px solid var(--ink);
+        box-shadow: var(--shadow);
+        transition: transform 150ms ease, box-shadow 150ms ease;
+      }
+
+      .project-card:nth-child(2) {
+        background: var(--lavender);
+      }
+
+      .project-card:nth-child(3) {
+        background: var(--yellow);
+      }
+
+      .project-card:nth-child(4) {
+        background: var(--mint);
+      }
+
+      .project-card:hover {
+        transform: translate(-3px, -3px) rotate(-1deg);
+        box-shadow: 9px 9px 0 var(--ink);
+      }
+
+      .project-top {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .project-icon {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        flex-shrink: 0;
+        place-items: center;
+        background: var(--paper);
+        border: 3px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .project-icon svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .project-number {
+        color: var(--muted);
+        font-family: var(--pixel);
+        font-size: 0.65rem;
+      }
+
+      .project-card h3 {
+        margin-bottom: 0.65rem;
+        font-family: var(--pixel);
+        font-size: 1.15rem;
+        line-height: 1.3;
+      }
+
+      .project-card p {
+        margin-bottom: 1.25rem;
+        color: var(--muted);
+      }
+
+      .project-card a:hover {
+        color: var(--red);
+      }
+
+      .project-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: auto;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 0.25rem 0.45rem;
+        background: var(--paper);
+        border: 2px solid var(--ink);
+        font-family: var(--pixel);
+        font-size: 0.5rem;
+        text-transform: uppercase;
+      }
+
+      .project-link {
+        flex-shrink: 0;
+        font-family: var(--pixel);
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+      }
+
+      .playground {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .playground .section-kicker,
+      .playground .section-title,
+      .playground .section-doodle {
+        color: var(--yellow);
+      }
+
+      .playground-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1.5rem;
+      }
+
+      .playground-card {
+        padding: clamp(1.25rem, 3vw, 2rem);
+        background: #252525;
+        border: 3px solid var(--paper);
+        box-shadow: 6px 6px 0 var(--orange);
+      }
+
+      .playground-card h3 {
+        margin-bottom: 0.75rem;
+        color: var(--yellow);
+        font-family: var(--pixel);
+        font-size: 1rem;
+      }
+
+      .playground-card p {
+        margin-bottom: 0;
+        color: #d8d2c4;
+      }
+
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.65rem;
+        margin-top: 1.5rem;
+      }
+
+      .swatch {
+        aspect-ratio: 1;
+        border: 3px solid var(--paper);
+      }
+
+      .swatch:nth-child(1) { background: var(--orange); }
+      .swatch:nth-child(2) { background: var(--yellow); }
+      .swatch:nth-child(3) { background: var(--mint); }
+      .swatch:nth-child(4) { background: var(--lavender); }
+
+      .connect {
+        background: var(--orange);
+      }
+
+      .connect-card {
+        max-width: 940px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 4rem);
+        background: var(--yellow);
+        border: 4px solid var(--ink);
+        box-shadow: 10px 10px 0 var(--ink);
+        text-align: center;
+      }
+
+      .connect-card .section-kicker {
+        color: var(--ink);
+      }
+
+      .connect-card .section-title {
+        margin-inline: auto;
+      }
+
+      .connect-card > p {
+        max-width: 590px;
+        margin: 1.25rem auto 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .social-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2.5rem;
+      }
+
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        padding: 1rem 0.75rem;
+        background: var(--paper);
+        border: 3px solid var(--ink);
+        box-shadow: 5px 5px 0 var(--ink);
+        font-family: var(--pixel);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        transition: transform 120ms ease, box-shadow 120ms ease;
+      }
+
+      .social-link:hover {
+        background: var(--white);
+        transform: translate(2px, 2px);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .social-link svg {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      footer {
+        padding: 1.5rem;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--pixel);
+        font-size: 0.55rem;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      footer span {
+        color: var(--yellow);
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      @keyframes boop {
+        0% { transform: scale(1) rotate(0); }
+        35% { transform: scale(1.12) rotate(-5deg); }
+        70% { transform: scale(0.95) rotate(4deg); }
+        100% { transform: scale(1) rotate(0); }
+      }
+
+      @keyframes pulse {
+        0%, 100% { background: var(--orange); }
+        50% { background: var(--yellow); }
+      }
+
+      @media (max-width: 1000px) {
+        .site-header {
+          flex-wrap: wrap;
+          gap: 0.75rem;
+        }
+
+        .nav {
+          order: 3;
+          width: 100%;
+          justify-content: flex-start;
+          overflow-x: auto;
+        }
+
+        .header-cta {
+          margin-left: auto;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+
+        .hero-copy {
+          max-width: 760px;
+        }
+
+        .hero-art {
+          width: min(100%, 520px);
+          margin: 0 auto;
+        }
+
+        .about-grid,
+        .playground-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .brand-text {
+          font-size: 0.72rem;
+        }
+
+        .header-cta {
+          padding: 0.5rem 0.6rem;
+          font-size: 0.55rem;
+        }
+
+        .nav a {
+          padding: 0.4rem 0.5rem;
+          font-size: 0.55rem;
+        }
+
+        .hero {
+          padding-top: 3.5rem;
+        }
+
+        h1 {
+          font-size: clamp(1.8rem, 9vw, 3.2rem);
+        }
+
+        .highlight {
+          text-shadow: 3px 3px 0 var(--yellow);
+        }
+
+        .art-frame {
+          box-shadow: 7px 7px 0 var(--ink);
+        }
+
+        .sticker {
+          right: 0;
+          bottom: 4rem;
+        }
+
+        .section-heading {
+          align-items: start;
+        }
+
+        .section-doodle {
+          font-size: 1.75rem;
+        }
+
+        .fact-grid,
+        .project-grid,
+        .social-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .fact {
+          min-height: 130px;
+        }
+
+        .project-card {
+          min-height: 0;
+        }
+
+        .project-bottom {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .connect-card {
+          box-shadow: 7px 7px 0 var(--ink);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Will Killebrew home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <path fill="#191919" d="M2 3h3v7h2V3h2v7h2V3h3v10h-3v-3h-2v3H7v-3H5v3H2z" />
+            <path fill="#fff7e6" d="M4 4h1v5h1V4h2v5h1V4h1v6h-1v1H8v-1H6v1H5v-1H4z" />
+          </svg>
+        </span>
+        <span class="brand-text pixel-font">WILLEBREW<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#playground">Playground</a>
+        <a href="#connect">Connect</a>
+      </nav>
+      <a class="header-cta pixel-font" href="#connect">Say hi <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow pixel-font">Hello, internet friend!</p>
+          <h1 id="hero-title">Hey, I'm Will.<br /><span class="highlight">I build agents</span><br />that remember.</h1>
+          <p class="hero-description">Computer science student at the University of Denver, software developer, entrepreneur, and founder &amp; CEO of NeuroQuest Labs. I'm also a Devin AI Ambassador at Cognition.</p>
+          <div class="button-row">
+            <a class="button button-primary pixel-font" href="#projects">Explore what I'm building <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary pixel-font" href="#connect">Let's connect <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta pixel-font"><span class="status-dot" aria-hidden="true"></span> Currently building SAGE at NeuroQuest Labs</div>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-frame">
+            <div class="speech pixel-font" id="bot-speech" aria-live="polite">Boop me!</div>
+            <svg class="pixel-bot" id="pixel-bot" viewBox="0 0 32 32" role="img" aria-label="A cute pixel robot named Bit" shape-rendering="crispEdges">
+              <path fill="#191919" d="M14 2h4v2h2v3h-2v2h-4v-2h-2V4h2z" />
+              <path fill="#ff7000" d="M14 3h4v2h-4z" />
+              <path fill="#191919" d="M4 7h24v18H4z" />
+              <path fill="#fff7e6" d="M6 9h20v14H6z" />
+              <path fill="#ff7000" d="M6 9h20v3H6z" />
+              <path fill="#191919" d="M9 13h5v5H9zM18 13h5v5h-5z" />
+              <path fill="#fffdf7" d="M10 14h2v2h-2zM19 14h2v2h-2z" />
+              <path fill="#ffd800" d="M7 16h2v3H7zM23 16h2v3h-2z" />
+              <path fill="#191919" d="M12 19h8v2h-8z" />
+              <path fill="#ff7000" d="M13 19h6v1h-6z" />
+              <path fill="#191919" d="M8 25h16v5H8z" />
+              <path fill="#ff7000" d="M10 25h12v3H10z" />
+              <path fill="#191919" d="M2 12h2v8H2zM28 12h2v8h-2z" />
+              <path fill="#ffd800" d="M3 14h1v4H3zM28 14h1v4h-1z" />
+              <path fill="#191919" d="M10 30h4v2h-4zM18 30h4v2h-4z" />
+            </svg>
+            <div class="art-label pixel-font">WILL.EXE</div>
+          </div>
+          <button class="boop-button pixel-font" id="boop-button" type="button">Boop the bot <span class="boop-count" id="boop-count" aria-label="0 boops">0</span></button>
+          <div class="sticker pixel-font" aria-hidden="true">100%<br />pixel<br />approved</div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker pixel-font">01 / About</p>
+              <h2 class="section-title" id="about-title">A human behind the pixels.</h2>
+            </div>
+            <span class="section-doodle" aria-hidden="true">✦</span>
+          </div>
+          <div class="about-grid">
+            <div class="about-card">
+              <p>I'm Will Killebrew — a computer science student at the University of Denver, software developer, and entrepreneur. I founded NeuroQuest Labs to make agentic AI reliable, trustworthy, and genuinely useful.</p>
+              <p>I'm currently building SAGE, the engine behind NeuroQuest Labs products, and I'm a Devin AI Ambassador at Cognition. Always learning, always prototyping, always up for building something cool.</p>
+            </div>
+            <div class="fact-grid">
+              {facts.map((fact) => (
+                <div class="fact">
+                  <span class="fact-label pixel-font">{fact.label}</span>
+                  <div><strong>{fact.value}</strong><small>{fact.detail}</small></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker pixel-font">02 / Now building</p>
+              <h2 class="section-title" id="projects-title">What I'm building now.</h2>
+            </div>
+            <span class="section-doodle" aria-hidden="true">✦</span>
+          </div>
+          <div class="project-grid">
+            {projects.map((project) => (
+              <article class="project-card">
+                <div class="project-top">
+                  <span class="project-icon" aria-hidden="true">
+                    {project.icon === 'terminal' && (
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path fill="#191919" d="M2 2h12v12H2z" />
+                        <path fill="#ff7000" d="M3 3h10v10H3z" />
+                        <path fill="#191919" d="m5 6 2 2-2 2 1 1 3-3-3-3zM9 10h3v1H9z" />
+                      </svg>
+                    )}
+                    {project.icon === 'memory' && (
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path fill="#191919" d="M3 2h10v2h2v9h-2v2H3v-2H1V4h2z" />
+                        <path fill="#d8c7ff" d="M4 4h8v2h1v6h-1v1H4v-1H3V6h1z" />
+                        <path fill="#191919" d="M5 6h6v1H5zM5 8h4v1H5zM5 10h6v1H5z" />
+                      </svg>
+                    )}
+                    {project.icon === 'image' && (
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path fill="#191919" d="M2 2h12v12H2z" />
+                        <path fill="#ffd800" d="M3 3h10v10H3z" />
+                        <path fill="#191919" d="M4 10 7 6l2 3 1-2 2 3v2H4zM10 5h2v2h-2z" />
+                      </svg>
+                    )}
+                    {project.icon === 'code' && (
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path fill="#191919" d="M5 2h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V6h2V4h2z" />
+                        <path fill="#b8f2e6" d="M5 4h6v2h2v4h-2v2H5v-2H3V6h2z" />
+                        <path fill="#191919" d="m6 6-2 2 2 2 1-1-1-1 1-1zM10 6l2 2-2 2-1-1 1-1-1-1z" />
+                      </svg>
+                    )}
+                  </span>
+                  <span class="project-number">{project.number}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div class="project-bottom">
+                  <span class="tag">{project.tag}</span>
+                  <a class="project-link" href={project.href} target="_blank" rel="noopener">{project.link} ↗</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section playground" id="playground" aria-labelledby="playground-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker pixel-font">03 / Playground</p>
+              <h2 class="section-title" id="playground-title">Small site. Big pixel energy.</h2>
+            </div>
+            <span class="section-doodle" aria-hidden="true">✦</span>
+          </div>
+          <div class="playground-grid">
+            <div class="playground-card">
+              <h3>The important stuff</h3>
+              <p>This website is a tiny toy box. Go ahead and boop the bot up in the hero section. No charge, unlimited joy, and absolutely no wrong way to interact with a robot.</p>
+            </div>
+            <div class="playground-card">
+              <h3>Color palette.exe</h3>
+              <p>Warm paper, bold ink, and a Mistral-inspired burst of orange and yellow.</p>
+              <div class="palette" aria-label="Site color palette: orange, yellow, mint, and lavender">
+                <span class="swatch" title="Mistral orange"></span>
+                <span class="swatch" title="Pixel yellow"></span>
+                <span class="swatch" title="Mint"></span>
+                <span class="swatch" title="Lavender"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section connect" id="connect" aria-labelledby="connect-title">
+        <div class="section-inner">
+          <div class="connect-card">
+            <p class="section-kicker pixel-font">04 / Connect</p>
+            <h2 class="section-title" id="connect-title">Let's make something cool.</h2>
+            <p>Have an idea, a project, or just want to say hello? Find me around the internet — I'd love to hear what you're working on.</p>
+            <div class="social-grid">
+              <a class="social-link" href="https://github.com/Willebrew" target="_blank" rel="noopener">
+                <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+                  <path fill="#191919" d="M8 1a7 7 0 0 0-2 13.6v-2.2c-3 .7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.4-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.2-3-.2-.3-.5-1.5.1-3 0 0 1-.3 3.2 1.2a10 10 0 0 1 5.8 0C12 2.7 13 3 13 3c.6 1.5.3 2.7.1 3 .8.8 1.2 1.8 1.2 3 0 4.2-2.6 5.1-5 5.4.4.4.8 1.1.8 2.2v3.3A7 7 0 0 0 8 1z" />
+                </svg>
+                GitHub
+              </a>
+              <a class="social-link" href="https://x.com/willebrew" target="_blank" rel="noopener">
+                <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+                  <path fill="#191919" d="M2 2h4l2 3 3-3h3l-4 5 4 5h-4l-3-3-2 3H2l4-5z" />
+                </svg>
+                X / Twitter
+              </a>
+              <a class="social-link" href="https://www.linkedin.com/in/willkillebrew/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+                  <path fill="#191919" d="M2 2h12v12H2z" />
+                  <path fill="#ffd800" d="M4 6h2v6H4zM5 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM7 6h2v1c.5-.8 1.2-1.2 2.2-1.2 1.8 0 2.8 1.1 2.8 3.4V12h-2V9.5c0-1.2-.5-1.8-1.4-1.8-1 0-1.6.7-1.6 2V12H7z" />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Will Killebrew <span>·</span> Made with pixels &amp; curiosity</footer>
+
+    <script is:inline>
+      const boopButton = document.getElementById('boop-button');
+      const boopCount = document.getElementById('boop-count');
+      const botSpeech = document.getElementById('bot-speech');
+      const pixelBot = document.getElementById('pixel-bot');
+      const messages = ['Boop received!', 'That tickled!', 'Again? Again!', 'Pixel power activated!', 'You found the secret button!'];
+      let boops = 0;
+
+      boopButton.addEventListener('click', () => {
+        boops += 1;
+        boopCount.textContent = boops;
+        boopCount.setAttribute('aria-label', `${boops} ${boops === 1 ? 'boop' : 'boops'}`);
+        botSpeech.textContent = messages[(boops - 1) % messages.length];
+        pixelBot.classList.remove('boop');
+        void pixelBot.offsetWidth;
+        pixelBot.classList.add('boop');
+      });
+    </script>
+  </body>
+</html>
